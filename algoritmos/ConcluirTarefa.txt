@@ -1,0 +1,30 @@
+Algoritmo "Concluir tarefa"
+var
+	nome, estado: Texto
+	listaDeTarefas: Lista de texto
+	nomeProcurado: Texto
+	i: Inteiro
+	encontrada: Logico
+inicio
+	listaDeTarefas <- ['Projeto Taskflow', 'Projeto X', 'Entrega de pãos']
+	escrever(listaDeTarefas)
+	escrever("Escreva o nome da tarefa que deseja concluir: ")
+	ler(nomeProcurado)
+	encontrada <- falso
+
+	para i de 1 ate tamanho(listaDeTarefas) faca
+		se listaDeTarefas[i].nome = nomeProcurado entao
+			encontrada <- verdadeiro
+			se listaDeTarefas[i].estado = "concluída" entao
+				escrever("Essa tarefa já está concluída")
+			senao
+				listaDeTarefas[i].estado <- "concluída"
+				escrever("Tarefa concluída!")
+			fim se
+		fim se
+	fim para
+
+	se nao encontrada entao
+		escrever("Tarefa não encontrada")
+	fim se
+fim

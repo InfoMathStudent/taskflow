@@ -1,0 +1,16 @@
+Algoritmo "Adicionar tarefa"
+var
+	nomeDaTarefa: Texto
+	listaDeTarefas: Lista de texto
+inicio
+	listaDeTarefas <- []
+	repita
+		escrever("Escreva o nome da tarefa: ")
+		ler(nomeDaTarefa)
+		se tamanho(nomeDaTarefa) = 0 entao
+			escreva("Insira um nome válido")
+		fim se
+	ate tamanho(nomeDaTarefa) > 0
+	adicionar(listaDeTarefas, nomeDaTarefa)
+	escrever("Tarefa adicionada!")
+fim
