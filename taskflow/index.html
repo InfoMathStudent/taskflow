@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Plataforma de gestão de tarefas">
+        <title>TaskFlow</title>
+    </head>
+    <body>
+        <header>
+            <h1>TaskFlow</h1>
+            <h2>Gestão de tarefas</h2>
+            <nav>
+                <a href="#adicionarTarefa">Adicionar tarefa</a> |
+                <a href="#listaDeTarefas">Lista de tarefas</a>
+            </nav>
+        </header>
+        <main>
+            <section id="adicionarTarefa">
+                <h2>Nova tarefa</h2>
+                <form action="/tarefas" method="post">
+                    <p>
+                        <label for="nome-tarefa">Nome da tarefa:</label>
+                        <input type="text" id="nome-tarefa" name="nome">
+                    </p>
+                    <p>
+                        <label for="descricao-tarefa">Descrição da tarefa:</label>
+                        <textarea id="descricao-tarefa" name="descricao" rows="4" cols="40"></textarea>
+                    </p>
+                    <p>
+                        <label for="data-limite">Data limite:</label>
+                        <input type="date" id="data-limite" name="data-limite">
+                    </p>
+                    <p>
+                        <label for="prioridade">Prioridade:</label>
+                        <select id="prioridade" name="prioridade">
+                            <option value="baixa">Baixa</option>
+                            <option value="media" selected>Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </p>
+                    <p>
+                        <button type="submit">Adicionar tarefa</button>
+                    </p>
+                </form>
+            </section>
+            <section id="listaDeTarefas">
+                <h2>Lista de tarefas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Descrição</th>
+                            <th scope="col">Data limite</th>
+                            <th scope="col">Prioridade</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Concluída</th>
+                            <th scope="col">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Admissão de novos funcionários</th>
+                            <td>Instrução e acompanhamento dos novos funcionários na empresa.</td>
+                            <td><time datetime="2027-01-05">05/01/2027</time></td>
+                            <td>Alta</td>
+                            <td>Finalizado</td>
+                            <td>
+                                <input type="checkbox" id="tarefa1-estado" name="tarefa1-estado" checked aria-label="Marcar Admissão de novos funcionários como concluída">
+                            </td>
+                            <td>
+                                <button type="button">Editar</button>
+                                <button type="button">Remover</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Compra de novos monitores para a empresa</th>
+                            <td>Comprar na PCDIGA os monitores para os novos funcionários</td>
+                            <td><time datetime="2027-01-05">05/01/2027</time></td>
+                            <td>Alta</td>
+                            <td>Em processo</td>
+                            <td>
+                                <input type="checkbox" id="tarefa2-estado" name="tarefa2-estado" aria-label="Marcar Compra de novos monitores para a empresa como concluída">
+                            </td>
+                            <td>
+                                <button type="button">Editar</button>
+                                <button type="button">Remover</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Aumentar defesa azul contra crackers</th>
+                            <td>Contratar pelo menos um funcionário com especialidade em cibersegurança a nível de defesa.</td>
+                            <td><time datetime="2027-03-02">02/03/2027</time></td>
+                            <td>Baixa</td>
+                            <td>Por iniciar</td>
+                            <td>
+                                <input type="checkbox" id="tarefa3-estado" name="tarefa3-estado" aria-label="Marcar Aumentar defesa azul contra crackers como concluída">
+                            </td>
+                            <td>
+                                <button type="button">Editar</button>
+                                <button type="button">Remover</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+        <footer>
+            <p><small>Plataforma ainda em desenvolvimento.</small></p>
+        </footer>
+    </body>
+</html>
